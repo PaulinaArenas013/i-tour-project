@@ -1,47 +1,42 @@
-import { View, Text } from 'react-native'
-import { TextInput } from '@/shared/components/Input/Input';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { Sms, Lock, SearchNormal1 } from 'iconsax-react-nativejs';
+import { SafeAreaView } from 'react-native-safe-area-context'; /*Esta linea importa el componente SafeAreaView de react-native previamente instalado*/
+import { Sms, Lock, SearchNormal1 } from 'iconsax-react-nativejs'; /*Esta linea importa los iconos de la librería Iconsax*/
+import * as eva from '@eva-design/eva';
+import { ApplicationProvider, Button, Layout, Text } from '@ui-kitten/components';
+import { StyleSheet } from 'react-native';
+import { useState } from 'react';
 
-const Home = () => {
+const Index = () => {
+    const [counter, setCounter] = useState(0);
     return (
-        <SafeAreaView className='bg-white'>
-            <Text >Home</Text>
-            <TextInput 
-                placeholder='Email'
-                type='email'
-                icon={Sms}
-            />
-            <TextInput 
-                placeholder='Password'
-                type='password'
-                icon={Lock}
-            />
-            <TextInput
-            placeholder="Email"
-            type="email"
-            icon={Sms}
-            iconPosition="left"
-            />
-
-            <TextInput
-            placeholder="Password"
-            type="password"
-            icon={Lock}     
-            iconPosition="left"
-            />
-            <TextInput
-            placeholder='¿A donde vamos hoy?'
-            type='text'
-            icon={SearchNormal1}
-            />
-            <TextInput
-            placeholder='Ingrese su edad'
-            type='number'
-            icon={SearchNormal1}
-            />
-        </SafeAreaView>
+        <ApplicationProvider {...eva} theme={eva.light}>
+            <SafeAreaView className='bg-white'>
+                <Sms size={100} color={'#000'} />
+                <Lock size={100} color={'#000'} />
+                <SearchNormal1 size={100} color={'#000'} />
+                <Layout
+                style={styles.container}
+                level='1'
+                >
+                    <Button onPress={() => setCounter(counter + 1)}>
+                        BUTTON
+                    </Button>
+                    <Text style={styles.text}>
+                        {`Pressed ${counter} times`}
+                    </Text>
+                </Layout>
+            </SafeAreaView>
+        </ApplicationProvider>
     );
 }
 
-export default Home
+
+const styles = StyleSheet.create({
+  container: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  text: {
+    marginHorizontal: 8,
+  },
+});
+export default Index

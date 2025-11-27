@@ -1,12 +1,12 @@
 import { SafeAreaView } from 'react-native-safe-area-context'; /*Esta linea importa el componente SafeAreaView de react-native previamente instalado*/
 import { Sms, Lock, SearchNormal1 } from 'iconsax-react-nativejs'; /*Esta linea importa los iconos de la librería Iconsax*/
 import * as eva from '@eva-design/eva';
-import { ApplicationProvider, Button, Layout, Text } from '@ui-kitten/components';
+import { ApplicationProvider, Button, Layout } from '@ui-kitten/components';
 import { StyleSheet } from 'react-native';
-import { useState } from 'react';
+import { useRouter } from "expo-router";
 
 const Index = () => {
-    const [counter, setCounter] = useState(0);
+    const router = useRouter();
     return (
         <ApplicationProvider {...eva} theme={eva.light}>
             <SafeAreaView className='bg-white'>
@@ -17,12 +17,15 @@ const Index = () => {
                 style={styles.container}
                 level='1'
                 >
-                    <Button onPress={() => setCounter(counter + 1)}>
-                        BUTTON
-                    </Button>
-                    <Text style={styles.text}>
-                        {`Pressed ${counter} times`}
-                    </Text>
+                    <Button
+                        style={styles.button}
+                        appearance='filled'
+                        onPress={() => { (
+                            router.push('/sign-up'))
+                        }}
+                         >
+                        Go to Sign Up
+                        </Button>
                 </Layout>
             </SafeAreaView>
         </ApplicationProvider>
@@ -37,6 +40,9 @@ const styles = StyleSheet.create({
   },
   text: {
     marginHorizontal: 8,
+  },
+  button: {
+    margin: 2,
   },
 });
 export default Index

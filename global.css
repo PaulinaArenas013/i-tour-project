@@ -1,5 +1,20 @@
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/preflight.css" layer(base);
 @import "tailwindcss/utilities.css";
- 
+
+
+/* 1) Usa Montserrat como fuente sans por defecto */
+@layer theme {
+  :root {
+    --font-sans: "Montserrat_400Regular";
+  }
+}
+
+/* 2) Clase explícita por si quieres usarla manualmente */
+@layer utilities {
+  .font-montserrat {
+    font-family: "Montserrat_400Regular", system-ui, sans-serif;
+  }
+}
+
 /*@import "nativewind/theme";*/

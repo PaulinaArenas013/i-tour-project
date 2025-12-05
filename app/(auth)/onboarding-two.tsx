@@ -3,6 +3,7 @@ import { useRouter } from "expo-router";
 import { useEffect, useRef } from "react";
 import {
   Animated,
+  Easing,
   Image,
   StyleSheet,
   Text,
@@ -26,9 +27,6 @@ import Img1 from "../../assets/images/onboarding-two/Rectangle 1016.png";
 // --- CONFIGURACIÓN DE ESTILOS Y ASSETS ---
 const BG_COLOR = "#3BB2FD";
 
-// ----------------------------------------------------------------------
-// 🎨 COMPONENTE PRINCIPAL
-// ----------------------------------------------------------------------
 const OnboardingTwo = () => {
   const router = useRouter();
   const { width, height } = useWindowDimensions();
@@ -42,73 +40,86 @@ const OnboardingTwo = () => {
     const createLoop = (
       animatedValue: Animated.Value,
       offset: number,
-      duration = 6000,
+      duration = 12000, // ✅ Duración más larga para que se mueva más lento
       delay = 0
     ) =>
       Animated.loop(
         Animated.sequence([
-          Animated.delay(delay),
-          // Mover la columna hacia ARRIBA (valor negativo)
+          Animated.delay(delay), // Mover la columna hacia ARRIBA (al offset completo)
           Animated.timing(animatedValue, {
-            toValue: -offset,
+            toValue: -offset, // Utiliza el offset calculado
             duration: duration,
+            easing: Easing.linear, // ✅ Crucial para movimiento constante
             useNativeDriver: true,
-          }),
-          // Mover la columna hacia ABAJO (reset a 0)
-          Animated.timing(animatedValue, {
-            toValue: 0,
-            duration: duration,
-            useNativeDriver: true,
-          }),
+          }), // ❌ ELIMINAR el Animated.timing para 'toValue: 0'. Animated.loop lo reiniciará instantáneamente.
         ])
-      ).start();
+      ).start(); // Creamos los bucles con los offsets calculados
 
-    // Creamos los bucles con diferentes offsets y delays para que no se sincronicen
-    createLoop(col1Anim, 100, 6000, 0); // Columna Izq: Desplazamiento más largo (100)
-    createLoop(col2Anim, 130, 7000, 800); // Columna Central: Más desplazamiento, diferente duración
-    createLoop(col3Anim, 90, 6500, 400); // Columna Der: Desplazamiento intermedio
+    createLoop(col1Anim, COL1_OFFSET, 12000, 0);
+    createLoop(col2Anim, COL2_OFFSET, 14000, 800);
+    createLoop(col3Anim, COL3_OFFSET, 13000, 400);
   }, [col1Anim, col2Anim, col3Anim]);
 
   return (
     <SafeAreaView style={styles.safeArea}>
+      {" "}
       <View style={styles.container}>
-        {/* 🔵 BLOQUE SUPERIOR: Columnas de imágenes animadas */}
+        {/* 🔵 BLOQUE SUPERIOR: Columnas de imágenes animadas */}{" "}
         <View style={[styles.imagesWrapper, { height: height * 0.4 }]}>
+          {" "}
           <View style={styles.imagesGrid}>
-            {/* Columna izquierda */}
+            {/* Columna izquierda */}{" "}
             <Animated.View
               style={[styles.column, { transform: [{ translateY: col1Anim }] }]}
             >
+              {/* PRIMER CONJUNTO */}
               <Image source={Img1} style={styles.ovalImage} />
               <Image source={Img2} style={styles.ovalImage} />
               <Image source={Img3} style={styles.ovalImage} />
               <Image source={Img4} style={styles.ovalImage} />
+              {/* DUPLICADO */}
+              <Image source={Img1} style={styles.ovalImage} />
+              <Image source={Img2} style={styles.ovalImage} />
+              <Image source={Img3} style={styles.ovalImage} />
+              <Image source={Img4} style={styles.ovalImage} />{" "}
             </Animated.View>
-
-            {/* Columna central */}
+            {/* Columna central */}{" "}
             <Animated.View
               style={[styles.column, { transform: [{ translateY: col2Anim }] }]}
             >
-              <Image source={Img6} style={styles.ovalImage} />
-
+              {/* PRIMER CONJUNTO */}
+              <Image source={Img6} style={styles.ovalImage} />{" "}
               <View style={styles.logoCircle}>
-                <LogoBlanco width={40} height={40} />
+                <Text>
+                  <LogoBlanco width={40} height={40} />
+                </Text>
               </View>
-
               <Image source={Img7} style={styles.ovalImage} />
               <Image source={Img8} style={styles.ovalImage} />
               <Image source={Img9} style={styles.ovalImage} />
+              {/* DUPLICADO */}
+              <Image source={Img6} style={styles.ovalImage} />{" "}
+              <View style={styles.logoCircle}>
+                <Text>
+                  <LogoBlanco width={40} height={40} />
+                </Text>
+              </View>
+              <Image source={Img7} style={styles.ovalImage} />
+              <Image source={Img8} style={styles.ovalImage} />
+              <Image source={Img9} style={styles.ovalImage} />{" "}
             </Animated.View>
-
-            {/* Columna derecha */}
+            {/* Columna derecha */}{" "}
             <Animated.View
               style={[styles.column, { transform: [{ translateY: col3Anim }] }]}
             >
+              {/* PRIMER CONJUNTO */}
               <Image source={Img10} style={styles.ovalImage} />
               <Image source={Img5} style={styles.ovalImage} />
-            </Animated.View>
+              {/* DUPLICADO */}
+              <Image source={Img10} style={styles.ovalImage} />
+              <Image source={Img5} style={styles.ovalImage} />{" "}
+            </Animated.View>{" "}
           </View>
-
           {/* 🔹 Degradado para que se “pierdan” hacia el azul */}
           <LinearGradient
             colors={["transparent", BG_COLOR]} // De transparente a tu color de fondo
@@ -119,7 +130,6 @@ const OnboardingTwo = () => {
             pointerEvents="none"
           />
         </View>
-
         {/* 🔵 TEXTO */}
         <View style={styles.textBlock}>
           <Text style={styles.title}>Navegación {"\n"} Simplificada</Text>
@@ -128,7 +138,6 @@ const OnboardingTwo = () => {
             instante
           </Text>
         </View>
-
         {/* 🔵 FOOTER: indicador + botón Next */}
         <View style={styles.footer}>
           <View style={styles.dots}>
@@ -156,9 +165,21 @@ const OnboardingTwo = () => {
 
 export default OnboardingTwo;
 
-// --- ESTILOS DE COMPONENTES ---
+// --- ESTILOS Y CONSTANTES ---
 const OVAL_WIDTH = 90;
-const OVAL_HEIGHT = 150; // Ajustado para ser más elíptico
+const OVAL_HEIGHT = 150;
+const MARGIN = 16; // Margen inferior de las imágenes
+const LOGO_HEIGHT = 80;
+// --- CÁLCULO DE OFFSET (Altura de un solo bloque de contenido en cada columna) ---
+
+// Columna 1 (4 imágenes): 4 * 150px (imágenes) + 4 * 16px (márgenes)
+const COL1_OFFSET = 4 * OVAL_HEIGHT + 4 * MARGIN; // 664
+
+// Columna 2 (4 imágenes + 1 logo): 4 * 150px + 80px (logo) + 5 * 16px (márgenes)
+const COL2_OFFSET = 4 * OVAL_HEIGHT + LOGO_HEIGHT + 5 * MARGIN; // 760
+
+// Columna 3 (2 imágenes): 2 * 150px + 2 * 16px (márgenes)
+const COL3_OFFSET = 2 * OVAL_HEIGHT + 2 * MARGIN; // 332
 
 const styles = StyleSheet.create({
   safeArea: {

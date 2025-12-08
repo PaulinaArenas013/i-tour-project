@@ -55,8 +55,8 @@ const SignUp = () => {
             resizeMode="contain"
           />
 
-          <Text className="text-4xl font-bold text-white mb-4">Registro</Text>
-          <Text className="text-xl text-white mb-4 font-normal">
+          <Text style={styles.title}>Registro</Text>
+          <Text style={styles.subtitle}>
             Elija un método de registro
           </Text>
           <View style={styles.buttonsContainer}>
@@ -65,7 +65,9 @@ const SignUp = () => {
               accessoryLeft={SmsIcon}
               appearance="ghost"
               status="basic"
-              onPress={() => console.log("Click en botón de registro")}
+              onPress={() => { (
+                            router.push('/sign-up-form'))
+              }}
             >
               Continuar con email
             </Button>
@@ -121,6 +123,18 @@ const styles = StyleSheet.create({
     color: "#ffffff",
     fontSize: 16,
     fontWeight: "bold",
+  },
+   title: {
+    fontSize: 32,
+    fontWeight: "bold",
+    color: "#FFFFFF",
+    marginBottom: 16,
+  },
+  subtitle: {
+    fontSize: 16,
+    color: "#FFFFFF",
+    marginBottom: 16,
+    fontWeight: "400",
   },
 });
 

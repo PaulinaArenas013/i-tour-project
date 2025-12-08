@@ -13,7 +13,9 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import LogoBlanco from "../../assets/images/Bibiloteca-General/Logo-Blanco.svg";
-import Img6 from "../../assets/images/onboarding-two/Frame 1000000887.png";
+import Img6 from "../../assets/images/onboarding-two/Rectangle 1003.png";
+import Img12 from "../../assets/images/onboarding-two/Rectangle 1004.png";
+import Img11 from "../../assets/images/onboarding-two/Rectangle 1005.png";
 import Img10 from "../../assets/images/onboarding-two/Rectangle 1006.png";
 import Img9 from "../../assets/images/onboarding-two/Rectangle 1009.png";
 import Img8 from "../../assets/images/onboarding-two/Rectangle 1010.png";
@@ -24,12 +26,15 @@ import Img3 from "../../assets/images/onboarding-two/Rectangle 1014.png";
 import Img2 from "../../assets/images/onboarding-two/Rectangle 1015.png";
 import Img1 from "../../assets/images/onboarding-two/Rectangle 1016.png";
 
+
+import { ArrowRight2 } from "iconsax-react-nativejs";
+
 // --- CONFIGURACIÓN DE ESTILOS Y ASSETS ---
 const BG_COLOR = "#3BB2FD";
 
 const OnboardingTwo = () => {
   const router = useRouter();
-  const { width, height } = useWindowDimensions();
+  const { height } = useWindowDimensions();
 
   // 🔹 Animaciones por columna
   const col1Anim = useRef(new Animated.Value(0)).current;
@@ -40,35 +45,41 @@ const OnboardingTwo = () => {
     const createLoop = (
       animatedValue: Animated.Value,
       offset: number,
-      duration = 12000, // ✅ Duración más larga para que se mueva más lento
+      duration = 12000,
       delay = 0
     ) =>
       Animated.loop(
         Animated.sequence([
-          Animated.delay(delay), // Mover la columna hacia ARRIBA (al offset completo)
+          Animated.delay(delay),
           Animated.timing(animatedValue, {
-            toValue: -offset, // Utiliza el offset calculado
-            duration: duration,
-            easing: Easing.linear, // ✅ Crucial para movimiento constante
+            toValue: -offset,
+            duration,
+            easing: Easing.linear,
             useNativeDriver: true,
-          }), // ❌ ELIMINAR el Animated.timing para 'toValue: 0'. Animated.loop lo reiniciará instantáneamente.
+          }),
         ])
-      ).start(); // Creamos los bucles con los offsets calculados
+      ).start();
 
     createLoop(col1Anim, COL1_OFFSET, 12000, 0);
-    createLoop(col2Anim, COL2_OFFSET, 14000, 800);
-    createLoop(col3Anim, COL3_OFFSET, 13000, 400);
+    createLoop(col2Anim, COL2_OFFSET, 12000, 0);
+    createLoop(col3Anim, COL3_OFFSET, 12000, 0);
   }, [col1Anim, col2Anim, col3Anim]);
+
+  const handleNext = () => {
+    router.push("/(auth)/onboarding-three");
+  };
+
+  const TOTAL_STEPS = 3;
+  const CURRENT_STEP = 2;
+  const progress = CURRENT_STEP / TOTAL_STEPS;
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      {" "}
       <View style={styles.container}>
-        {/* 🔵 BLOQUE SUPERIOR: Columnas de imágenes animadas */}{" "}
-        <View style={[styles.imagesWrapper, { height: height * 0.4 }]}>
-          {" "}
+        {/* 🔵 BLOQUE SUPERIOR: Columnas de imágenes animadas */}
+        <View style={styles.imagesWrapper}>
           <View style={styles.imagesGrid}>
-            {/* Columna izquierda */}{" "}
+            {/* Columna izquierda */}
             <Animated.View
               style={[styles.column, { transform: [{ translateY: col1Anim }] }]}
             >
@@ -81,83 +92,85 @@ const OnboardingTwo = () => {
               <Image source={Img1} style={styles.ovalImage} />
               <Image source={Img2} style={styles.ovalImage} />
               <Image source={Img3} style={styles.ovalImage} />
-              <Image source={Img4} style={styles.ovalImage} />{" "}
+              <Image source={Img4} style={styles.ovalImage} />
             </Animated.View>
-            {/* Columna central */}{" "}
+
+            {/* Columna central */}
             <Animated.View
               style={[styles.column, { transform: [{ translateY: col2Anim }] }]}
             >
               {/* PRIMER CONJUNTO */}
-              <Image source={Img6} style={styles.ovalImage} />{" "}
+              <Image source={Img6} style={styles.ovalImage} />
               <View style={styles.logoCircle}>
-                <Text>
-                  <LogoBlanco width={40} height={40} />
-                </Text>
+                <LogoBlanco width={50} height={50} />
               </View>
               <Image source={Img7} style={styles.ovalImage} />
               <Image source={Img8} style={styles.ovalImage} />
               <Image source={Img9} style={styles.ovalImage} />
               {/* DUPLICADO */}
-              <Image source={Img6} style={styles.ovalImage} />{" "}
+              <Image source={Img6} style={styles.ovalImage} />
               <View style={styles.logoCircle}>
-                <Text>
-                  <LogoBlanco width={40} height={40} />
-                </Text>
+                <LogoBlanco width={50} height={50} />
               </View>
               <Image source={Img7} style={styles.ovalImage} />
               <Image source={Img8} style={styles.ovalImage} />
-              <Image source={Img9} style={styles.ovalImage} />{" "}
+              <Image source={Img9} style={styles.ovalImage} />
             </Animated.View>
-            {/* Columna derecha */}{" "}
+
+            {/* Columna derecha */}
             <Animated.View
               style={[styles.column, { transform: [{ translateY: col3Anim }] }]}
             >
               {/* PRIMER CONJUNTO */}
               <Image source={Img10} style={styles.ovalImage} />
               <Image source={Img5} style={styles.ovalImage} />
+              <Image source={Img11} style={styles.ovalImage} />
+              <Image source={Img12} style={styles.ovalImage} />
               {/* DUPLICADO */}
               <Image source={Img10} style={styles.ovalImage} />
-              <Image source={Img5} style={styles.ovalImage} />{" "}
-            </Animated.View>{" "}
+              <Image source={Img5} style={styles.ovalImage} />
+              <Image source={Img11} style={styles.ovalImage} />
+              <Image source={Img12} style={styles.ovalImage} />
+            </Animated.View>
           </View>
+
           {/* 🔹 Degradado para que se “pierdan” hacia el azul */}
           <LinearGradient
-            colors={["transparent", BG_COLOR]} // De transparente a tu color de fondo
+            colors={["transparent", BG_COLOR]}
             style={[
               styles.fadeGradient,
-              { left: -24, right: -24, height: height * 0.15 },
+              { left: -24, right: -24, height: height * 0.32 },
             ]}
             pointerEvents="none"
           />
         </View>
-        {/* 🔵 TEXTO */}
-        <View style={styles.textBlock}>
-          <Text style={styles.title}>Navegación {"\n"} Simplificada</Text>
-          <Text style={styles.subtitle}>
-            Ubicación en tiempo real, guarda tus lugares favoritos, reserva al
-            instante
-          </Text>
-        </View>
-        {/* 🔵 FOOTER: indicador + botón Next */}
-        <View style={styles.footer}>
-          <View style={styles.dots}>
-            <View style={[styles.dot, styles.dotInactive]} />
-            <View style={[styles.dot, styles.dotActive]} />{" "}
-            {/* Pantalla activa */}
-            <View style={[styles.dot, styles.dotInactive]} />
-          </View>
 
-          <TouchableOpacity
-            style={styles.nextButton}
-            onPress={() => router.push("next-screen")} // Reemplaza 'next-screen'
-          >
-            <Text style={styles.nextText}>Next</Text>
-            {/* Reemplazar con <ArrowRight2 size={18} color="#FFFFFF" style={{ marginLeft: 6 }} /> */}
-            <Text style={{ color: "#FFFFFF", marginLeft: 6, fontSize: 18 }}>
-              →
-            </Text>
-          </TouchableOpacity>
-        </View>
+        {/* Texto (título + subtítulo) */}
+                <View style={styles.textContainer}>
+                  <Text style={styles.title}>Navegación simplificada</Text>
+                  <Text style={styles.subtitle}>
+                    Ubicación en tiempo real, guarda tus lugares favoritos, reserva al instante
+                  </Text>
+                </View>
+        
+                {/* Footer: progress bar + botón Next */}
+                <View style={styles.footer}>
+                  <View style={styles.progressWrapper}>
+                    <View style={styles.progressBackground}>
+                      <View
+                        style={[
+                          styles.progressFill,
+                          { width: `${progress * 100}%` },
+                        ]}
+                      />
+                    </View>
+                  </View>
+        
+                  <TouchableOpacity style={styles.nextButton} onPress={handleNext}>
+                    <Text style={styles.nextButtonText}>Next</Text>
+                    <ArrowRight2 size={18} color="#FFFFFF" style={{ marginLeft: 6 }} />
+                  </TouchableOpacity>
+                </View>
       </View>
     </SafeAreaView>
   );
@@ -168,18 +181,17 @@ export default OnboardingTwo;
 // --- ESTILOS Y CONSTANTES ---
 const OVAL_WIDTH = 90;
 const OVAL_HEIGHT = 150;
-const MARGIN = 16; // Margen inferior de las imágenes
+const MARGIN = 16;
 const LOGO_HEIGHT = 80;
-// --- CÁLCULO DE OFFSET (Altura de un solo bloque de contenido en cada columna) ---
 
 // Columna 1 (4 imágenes): 4 * 150px (imágenes) + 4 * 16px (márgenes)
-const COL1_OFFSET = 4 * OVAL_HEIGHT + 4 * MARGIN; // 664
+const COL1_OFFSET = 4 * OVAL_HEIGHT + 4 * MARGIN;
 
 // Columna 2 (4 imágenes + 1 logo): 4 * 150px + 80px (logo) + 5 * 16px (márgenes)
-const COL2_OFFSET = 4 * OVAL_HEIGHT + LOGO_HEIGHT + 5 * MARGIN; // 760
+const COL2_OFFSET = 4 * OVAL_HEIGHT + LOGO_HEIGHT + 5 * MARGIN;
 
 // Columna 3 (2 imágenes): 2 * 150px + 2 * 16px (márgenes)
-const COL3_OFFSET = 2 * OVAL_HEIGHT + 2 * MARGIN; // 332
+const COL3_OFFSET = 2 * OVAL_HEIGHT + 2 * MARGIN;
 
 const styles = StyleSheet.create({
   safeArea: {
@@ -192,13 +204,12 @@ const styles = StyleSheet.create({
     paddingTop: 32,
     paddingBottom: 32,
     backgroundColor: BG_COLOR,
-    justifyContent: "space-between", // Para empujar el texto y el footer
   },
 
-  // 🔹 Wrapper de las imágenes
+  // 🔹 Wrapper de las imágenes (manda en el layout)
   imagesWrapper: {
-    // height se define en línea con useWindowDimensions
-    overflow: "hidden", // ¡Clave para recortar las imágenes que se salen!
+    flex: 6, // 👉 ~2/3 de la pantalla
+    overflow: "hidden",
     position: "relative",
   },
 
@@ -207,7 +218,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     width: "100%",
-    height: "100%", // Asegura que la cuadrícula ocupe el espacio del wrapper
+    height: "100%",
   },
   column: {
     alignItems: "center",
@@ -218,10 +229,8 @@ const styles = StyleSheet.create({
   ovalImage: {
     width: OVAL_WIDTH,
     height: OVAL_HEIGHT,
-    // Usamos un valor alto para garantizar la forma ovalada si la imagen no es perfecta
     borderRadius: 999,
     marginBottom: 16,
-    // El 'overflow: "hidden"' lo proporciona el padre 'imagesWrapper' si las imágenes son más grandes
   },
 
   // 🔹 Círculo con logo en la columna central
@@ -243,62 +252,58 @@ const styles = StyleSheet.create({
   // 🔹 Degradado inferior
   fadeGradient: {
     position: "absolute",
-    // Los valores negativos compensan el paddingHorizontal del container
-    // Así el gradiente va de borde a borde de la pantalla.
     bottom: 0,
   },
 
   // 🔹 Texto
   textBlock: {
-    // marginTop: 'auto', // Esto lo maneja el 'justifyContent: space-between' del container
-    marginBottom: 32,
+    flex: 2, 
+    justifyContent: "center",
+    marginBottom: 16,
+  },
+  textContainer: {
+    marginBottom: 24,
   },
   title: {
-    fontSize: 32,
+    fontSize: 40,
     fontWeight: "bold",
     color: "#FFFFFF",
     marginBottom: 8,
   },
   subtitle: {
-    fontSize: 14,
+    fontSize: 16,
     color: "#E6F4FF",
   },
-
-  // 🔹 Footer
   footer: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
+    marginTop: "auto",
   },
-
-  // dots
-  dots: {
-    flexDirection: "row",
-    alignItems: "center",
+  progressWrapper: {
+    flex: 1,
+    marginRight: 80,
   },
-  dot: {
-    width: 22,
-    height: 4,
-    borderRadius: 999,
-    marginRight: 6,
+  progressBackground: {
+    height: 3,
+    borderRadius: 4,
+    backgroundColor: "#1D7096",
+    overflow: "hidden",
   },
-  dotInactive: {
-    backgroundColor: "rgba(255,255,255,0.4)",
-  },
-  dotActive: {
+  progressFill: {
+    height: 3,
+    borderRadius: 4,
     backgroundColor: "#FFFFFF",
   },
-
-  // botón Next
   nextButton: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#196EEE", // Azul más fuerte para el botón
-    paddingHorizontal: 24,
-    paddingVertical: 12,
+    backgroundColor: "#196EEE",
+    paddingHorizontal: 20,
+    paddingVertical: 10,
     borderRadius: 999,
   },
-  nextText: {
+  nextButtonText: {
     color: "#FFFFFF",
     fontWeight: "600",
     fontSize: 14,

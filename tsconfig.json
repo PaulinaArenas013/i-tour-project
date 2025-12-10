@@ -3,6 +3,7 @@
   "compilerOptions": {
     "jsx": "react-jsx",
     "strict": true,
+    "skipLibCheck": true,
     "paths": {
       "@/*": [
         "./*"
@@ -12,10 +13,10 @@
   "include": [
     "/*.ts",
     "/*.tsx",
-    "**/*.ts",
-    "**/*.tsx",
-    "**/*.d.ts",
-    ".expo/types/**/*.ts",
+    "*/.ts",
+    "*/.tsx",
+    "*/.d.ts",
+    ".expo/types/*/.ts",
     "expo-env.d.ts",
     "nativewind-env.d.ts",
     "declarations.d.ts"

@@ -42,7 +42,7 @@ const Index = () => {
           <Button
             style={styles.button}
             appearance="filled"
-            onPress={() => router.push("/sign-up")}
+            onPress={() => router.push("/onboarding-two")}
           >
             Explore
           </Button>

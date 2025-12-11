@@ -9,7 +9,7 @@ import {
   useWindowDimensions,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import LogoBlanco from "../../assets/images/Bibiloteca-General/Logo-Blanco.png";
+import LogoBlanco from "../../assets/images/Biblioteca-General/Logo-Blanco.png";
 import PrincipalImage from "../../assets/images/Onboarding/Onboarding-One-Principal.svg";
 
 const TOTAL_STEPS = 3;

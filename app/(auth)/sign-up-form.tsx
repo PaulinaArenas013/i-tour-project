@@ -14,7 +14,7 @@ import {
 import { Button, Input, IconProps } from "@ui-kitten/components";
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import LogoAzul from "../../assets/images/Bibiloteca-General/Logo-Azul.svg";
+import LogoAzul from "../../assets/images/Biblioteca-General/Logo-Azul.svg";
 
 const styles = StyleSheet.create({
   button: {

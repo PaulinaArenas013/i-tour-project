@@ -14,7 +14,7 @@ import { useRouter } from "expo-router";
 import { ArrowRight2, CalendarTick } from "iconsax-react-nativejs";
 
 // Ajusta estas rutas a tus assets reales
-import LogoBlanco from "../../assets/images/Bibiloteca-General/Logo-Blanco.png";
+import LogoBlanco from "../../assets/images/Biblioteca-General/Logo-Blanco.png";
 import ClimbImage from "../../assets/images/Onboarding/climb.jpg";
 import TentsImage from "../../assets/images/Onboarding/tents.jpg";
 

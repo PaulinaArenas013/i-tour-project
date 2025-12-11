@@ -12,19 +12,19 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import LogoBlanco from "../../assets/images/Bibiloteca-General/Logo-Blanco.svg";
-import Img6 from "../../assets/images/onboarding-two/Rectangle 1003.png";
-import Img12 from "../../assets/images/onboarding-two/Rectangle 1004.png";
-import Img11 from "../../assets/images/onboarding-two/Rectangle 1005.png";
-import Img10 from "../../assets/images/onboarding-two/Rectangle 1006.png";
-import Img9 from "../../assets/images/onboarding-two/Rectangle 1009.png";
-import Img8 from "../../assets/images/onboarding-two/Rectangle 1010.png";
-import Img7 from "../../assets/images/onboarding-two/Rectangle 1011.png";
-import Img5 from "../../assets/images/onboarding-two/Rectangle 1012.png";
-import Img4 from "../../assets/images/onboarding-two/Rectangle 1013.png";
-import Img3 from "../../assets/images/onboarding-two/Rectangle 1014.png";
-import Img2 from "../../assets/images/onboarding-two/Rectangle 1015.png";
-import Img1 from "../../assets/images/onboarding-two/Rectangle 1016.png";
+import LogoBlanco from "../../assets/images/Biblioteca-General/Logo-Blanco.svg";
+import Img6 from "../../assets/images/Onboarding/onboarding-two/Rectangle 1003.png";
+import Img12 from "../../assets/images/Onboarding/onboarding-two/Rectangle 1004.png";
+import Img11 from "../../assets/images/Onboarding/onboarding-two/Rectangle 1005.png";
+import Img10 from "../../assets/images/Onboarding/onboarding-two/Rectangle 1006.png";
+import Img9 from "../../assets/images/Onboarding/onboarding-two/Rectangle 1009.png";
+import Img8 from "../../assets/images/Onboarding/onboarding-two/Rectangle 1010.png";
+import Img7 from "../../assets/images/Onboarding/onboarding-two/Rectangle 1011.png";
+import Img5 from "../../assets/images/Onboarding/onboarding-two/Rectangle 1012.png";
+import Img4 from "../../assets/images/Onboarding/onboarding-two/Rectangle 1013.png";
+import Img3 from "../../assets/images/Onboarding/onboarding-two/Rectangle 1014.png";
+import Img2 from "../../assets/images/Onboarding/onboarding-two/Rectangle 1015.png";
+import Img1 from "../../assets/images/Onboarding/onboarding-two/Rectangle 1016.png";
 
 
 import { ArrowRight2 } from "iconsax-react-nativejs";

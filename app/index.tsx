@@ -23,7 +23,7 @@ const Index = () => {
           {/* Logo centrado arriba */}
           <View style={styles.logoWrapper}>
             <Image
-              source={require("../assets/images/Bibiloteca-General/Logo-Blanco.png")}
+              source={require("../assets/images/Biblioteca-General/Logo-Blanco.png")}
               style={{
                 width: logoSize,
                 height: logoSize,

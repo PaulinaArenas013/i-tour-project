@@ -16,7 +16,7 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import Logo from "../../assets/images/Bibiloteca-General/Logo-Azul.svg";
+import Logo from "../../assets/images/Biblioteca-General/Logo-Azul.svg";
 import GoogleLogo from "../../assets/images/SignUp-Images/Google-Logo.svg";
 
 const SignIn = () => {

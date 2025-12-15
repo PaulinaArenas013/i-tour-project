@@ -1,5 +1,12 @@
 const { getDefaultConfig } = require("expo/metro-config");
 const { withNativewind } = require("nativewind/metro");
+const { resolver: defaultResolver } = getDefaultConfig
+ 
+getDefaultValues();
+exports.resolver = {
+  ...defaultResolver,
+  sourceExts: [...defaultResolver.sourceExts, "cjs"],
+};
  
 /** @type {import('expo/metro-config').MetroConfig} */
 const config = getDefaultConfig(__dirname);
@@ -13,3 +20,4 @@ config.resolver.assetExts = config.resolver.assetExts.filter(
 config.resolver.sourceExts.push('svg');
  
 module.exports = withNativewind(config);
+

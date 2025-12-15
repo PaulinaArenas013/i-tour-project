@@ -1,16 +1,16 @@
-import { SafeAreaView } from "react-native-safe-area-context";
-import { Sms, ArrowLeft2 } from "iconsax-react-nativejs";
-import {
-  Text,
-  ImageBackground,
-  View,
-  Image,
-  useWindowDimensions,
-  StyleSheet,
-  TouchableOpacity,
-} from "react-native";
 import { Button } from "@ui-kitten/components";
 import { useRouter } from "expo-router";
+import { ArrowLeft2, Sms } from "iconsax-react-nativejs";
+import {
+  Image,
+  ImageBackground,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  useWindowDimensions,
+  View,
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import GoogleLogo from "../../assets/images/SignUp-Images/Google-Logo.svg";
 
 const SmsIcon = () => <Sms size={24} color="#3BB2FD" variant="Bold" />;
@@ -50,7 +50,7 @@ const SignUp = () => {
             <ArrowLeft2 size={32} color="#FFFFFF" variant="Outline" />
           </TouchableOpacity>
           <Image
-            source={require("../../assets/images/Bibiloteca-General/Logo-Blanco.png")}
+            source={require("../../assets/images/Biblioteca-General/Logo-Blanco.png")}
             style={{ width: logoSize, height: logoSize, marginBottom: 24 }}
             resizeMode="contain"
           />

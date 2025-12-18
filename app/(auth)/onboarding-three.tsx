@@ -72,7 +72,7 @@ const OnboardingScreenThree = () => {
   });
 
   const handleNext = () => {
-    router.replace("/Home");
+    router.push("/(root)/(tabs)");
   };
 
   return (

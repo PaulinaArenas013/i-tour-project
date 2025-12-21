@@ -4,6 +4,9 @@
     "jsx": "react-jsx",
     "strict": true,
     "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "noImplicitAny": false,
     "paths": {
       "@/*": [
         "./*"

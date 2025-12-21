@@ -50,7 +50,7 @@ const SignUp = () => {
             <ArrowLeft2 size={32} color="#FFFFFF" variant="Outline" />
           </TouchableOpacity>
           <Image
-            source={require("../../assets/images/Bibiloteca-General/Logo-Blanco.png")}
+            source={require("../../assets/images/Biblioteca-General/Logo-Blanco.png")}
             style={{ width: logoSize, height: logoSize, marginBottom: 24 }}
             resizeMode="contain"
           />

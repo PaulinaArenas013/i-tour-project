@@ -16,12 +16,12 @@ import { SafeAreaView } from "react-native-safe-area-context";
 const Home = () => {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("Lugares");
-  const places = [
+  const popularPlaces = [
     {
       id: 1,
-      title: "Restaurante El Puerto",
-      rating: 4.6,
-      image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5",
+      title: "Puerto Banús",
+      rating: 4.7,
+      image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee",
     },
     {
       id: 2,
@@ -31,9 +31,47 @@ const Home = () => {
     },
     {
       id: 3,
-      title: "Puerto Banús",
+      title: "Casco Antiguo de Marbella",
+      rating: 4.9,
+      image: "https://images.unsplash.com/photo-1549880338-65ddcdfd017b",
+    },
+    {
+      id: 4,
+      title: "Paseo Marítimo",
+      rating: 4.6,
+      image: "https://images.unsplash.com/photo-1501785888041-af3ef285b470",
+    },
+    {
+      id: 5,
+      title: "Parque de la Alameda",
+      rating: 4.5,
+      image: "https://images.unsplash.com/photo-1508609349937-5ec4ae374ebf",
+    },
+  ];
+  const recommendedPlaces = [
+    {
+      id: 6,
+      title: "Restaurante El Puerto",
+      rating: 4.6,
+      image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5",
+    },
+    {
+      id: 7,
+      title: "Chiringuito La Luna",
+      rating: 4.8,
+      image: "https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c",
+    },
+    {
+      id: 8,
+      title: "Cena Frente al Mar",
       rating: 4.7,
-      image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee",
+      image: "https://images.unsplash.com/photo-1528605248644-14dd04022da1",
+    },
+    {
+      id: 9,
+      title: "Tour en Yate Privado",
+      rating: 4.9,
+      image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e",
     },
   ];
 
@@ -75,28 +113,18 @@ const Home = () => {
 
           <CategoryChips onSelectCategory={setCategory} />
 
-          <Text style={styles.text}>Popular</Text>
+          {/* POPULAR */}
+          <View style={styles.sectionHeader}>
+            <Text style={styles.text}>Popular</Text>
+
+            <TouchableOpacity onPress={() => console.log("Ver todo Popular")}>
+              <Text style={styles.seeAll}>Ver todo</Text>
+            </TouchableOpacity>
+          </View>
 
           <FlatList
             horizontal
-            data={places}
-            keyExtractor={(item) => item.id.toString()}
-            renderItem={({ item }) => (
-              <PlaceCard
-                image={item.image}
-                title={item.title} 
-                rating={item.rating}
-                chips={[]} 
-              />
-            )}
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={{ paddingVertical: 10 }}
-          />
-
-          <FlatList
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            data={places}
+            data={popularPlaces}
             keyExtractor={(item) => item.id.toString()}
             renderItem={({ item }) => (
               <PlaceCard
@@ -106,9 +134,36 @@ const Home = () => {
                 chips={[]}
               />
             )}
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={{ paddingVertical: 10 }}
           />
 
-          <Text style={styles.text}>Recomendados</Text>
+          {/* RECOMENDADOS */}
+          <View style={styles.sectionHeader}>
+            <Text style={styles.text}>Recomendados</Text>
+
+            <TouchableOpacity
+              onPress={() => console.log("Ver todo Recomendados")}
+            >
+              <Text style={styles.seeAll}>Ver todo</Text>
+            </TouchableOpacity>
+          </View>
+
+          <FlatList
+            horizontal
+            data={recommendedPlaces}
+            keyExtractor={(item) => item.id.toString()}
+            renderItem={({ item }) => (
+              <PlaceCard
+                image={item.image}
+                title={item.title}
+                rating={item.rating}
+                chips={[]}
+              />
+            )}
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={{ paddingVertical: 10 }}
+          />
         </Layout>
       </SafeAreaView>
     </ApplicationProvider>
@@ -175,5 +230,17 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 6,
+  },
+  sectionHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginTop: 10,
+  },
+
+  seeAll: {
+    fontSize: 14,
+    fontWeight: "600",
+    color: "#3BB2FD",
   },
 });

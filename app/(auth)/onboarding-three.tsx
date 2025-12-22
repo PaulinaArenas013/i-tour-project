@@ -1,14 +1,14 @@
-import { SafeAreaView } from "react-native-safe-area-context";
-import React, { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import {
+  Animated,
+  Easing,
   Image,
   StyleSheet,
   Text,
   TouchableOpacity,
   View,
-  Animated,
-  Easing,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 import { useRouter } from "expo-router";
 import { ArrowRight2, CalendarTick } from "iconsax-react-nativejs";
@@ -19,8 +19,8 @@ import ClimbImage from "../../assets/images/Onboarding/climb.jpg";
 import TentsImage from "../../assets/images/Onboarding/tents.jpg";
 
 // SVGs decorativos (ajusta nombres y rutas reales de tus SVG)
-import HeroShape from "../../assets/images/Onboarding/Form.svg";
 import ArrowCurve from "../../assets/images/Onboarding/Arrow.svg";
+import HeroShape from "../../assets/images/Onboarding/Form.svg";
 import Sunburst from "../../assets/images/Onboarding/Form2.svg";
 import Landscape from "../../assets/images/Onboarding/Label-landscape.svg";
 
@@ -32,15 +32,15 @@ const OnboardingScreenThree = () => {
   const progress = CURRENT_STEP / TOTAL_STEPS;
 
   // 🔹 Animaciones
-  const floatAnim = useRef(new Animated.Value(0)).current;     // tarjetas
-  const rotateAnim = useRef(new Animated.Value(0)).current;    // sunburst
+  const floatAnim = useRef(new Animated.Value(0)).current; // tarjetas
+  const rotateAnim = useRef(new Animated.Value(0)).current; // sunburst
 
   useEffect(() => {
     // 1) Flotado suave (sube/baja)
     Animated.loop(
       Animated.sequence([
         Animated.timing(floatAnim, {
-          toValue: -8,           // cuantos px se mueve hacia arriba
+          toValue: -8, // cuantos px se mueve hacia arriba
           duration: 2000,
           easing: Easing.inOut(Easing.ease),
           useNativeDriver: true,
@@ -72,7 +72,7 @@ const OnboardingScreenThree = () => {
   });
 
   const handleNext = () => {
-    router.push("/(auth)/onboarding-one");
+    router.push("/(root)/(tabs)");
   };
 
   return (
@@ -122,7 +122,7 @@ const OnboardingScreenThree = () => {
               styles.cardBase,
               styles.cardBack,
               styles.cardBottom,
-              { transform: [{ translateY: Animated.multiply(floatAnim, -1) }] }, 
+              { transform: [{ translateY: Animated.multiply(floatAnim, -1) }] },
               // 🔹 misma animación pero invertida para que floten distinto
             ]}
           >
@@ -166,10 +166,7 @@ const OnboardingScreenThree = () => {
           <View style={styles.progressWrapper}>
             <View style={styles.progressBackground}>
               <View
-                style={[
-                  styles.progressFill,
-                  { width: `${progress * 100}%` },
-                ]}
+                style={[styles.progressFill, { width: `${progress * 100}%` }]}
               />
             </View>
           </View>

@@ -2,7 +2,7 @@ import { SafeAreaView } from 'react-native-safe-area-context'; /*Esta linea impo
 import { Sms } from 'iconsax-react-nativejs'; /*Esta linea importa los iconos de la librería Iconsax*/
 import { Text } from 'react-native';
 
-const Favorites = () => {
+const favorites = () => {
     return (
         <SafeAreaView className='bg-white'>
             <Text className='text-3xl'>Favorites</Text>
@@ -11,4 +11,4 @@ const Favorites = () => {
     );
 }
 
-export default Favorites
+export default favorites

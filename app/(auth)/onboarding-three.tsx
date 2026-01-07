@@ -73,7 +73,7 @@ const OnboardingScreenThree = () => {
 
   const handleNext = () => {
     router.push("/(root)/(tabs)");
-  };
+  };  
 
   return (
     <SafeAreaView style={styles.safeArea} edges={["top", "bottom"]}>

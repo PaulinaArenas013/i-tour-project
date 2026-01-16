@@ -1,14 +1,39 @@
-import { SafeAreaView } from 'react-native-safe-area-context'; /*Esta linea importa el componente SafeAreaView de react-native previamente instalado*/
-import { Sms } from 'iconsax-react-nativejs'; /*Esta linea importa los iconos de la librería Iconsax*/
-import { Text } from 'react-native';
+import { SafeAreaView } from "react-native-safe-area-context";
+import { FlatList } from "react-native";
+import { Text } from "@ui-kitten/components";
+import IconCard from "@/components/iconCard";
+import { FAVORITES_CARDS } from "@/components/favoritesCards";
 
-const favorites = () => {
-    return (
-        <SafeAreaView className='bg-white'>
-            <Text className='text-3xl'>Favorites</Text>
-            <Sms size={100} color={'#000'} />
-        </SafeAreaView>
-    );
-}
+const Favorites = () => {
+  return (
+    <SafeAreaView style={{ flex: 1, backgroundColor: "#FFF" }}>
+      <Text
+        style={{
+          fontSize: 28,
+          fontWeight: "800",
+          paddingHorizontal: 16,
+          marginBottom: 16,
+        }}
+      >
+        Favorites
+      </Text>
 
-export default favorites
+      <FlatList
+        data={FAVORITES_CARDS}
+        keyExtractor={(item) => item.id}
+        numColumns={2}
+        columnWrapperStyle={{
+          justifyContent: "space-between",
+          paddingHorizontal: 16,
+          marginBottom: 16,
+        }}
+        renderItem={({ item }) => (
+          <IconCard title={item.title} subtitle={item.title} icon={item.icon} />
+        )}
+        showsVerticalScrollIndicator={false}
+      />
+    </SafeAreaView>
+  );
+};
+
+export default Favorites;

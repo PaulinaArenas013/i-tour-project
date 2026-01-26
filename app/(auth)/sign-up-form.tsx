@@ -127,40 +127,38 @@ const SignUpForm = () => {
     email: "",
     password: "",
   });
+  const [registerUser, { loading }] = useMutation<
+    RegisterUserData,
+    RegisterUserInput
+  >(REGISTER_USER, {
+    onCompleted: (data: RegisterUserData) => {
+      // Registro exitoso, este es solo un ejemplo, se va a personaizarr más adelante
+      Alert.alert(
+        "¡Registro exitoso!",
+        `Bienvenido ${data.registerUser.name}. Tu cuenta ha sido creada.`,
+        [
+          {
+            text: "Iniciar sesión",
+            onPress: () => router.back(),
+          },
+        ],
+      );
 
-  // 🎯 Apollo Client - useMutation con tipos
-  const [registerUser, { loading }] = useMutation<RegisterUserData, RegisterUserInput>(
-    REGISTER_USER,
-    {
-      onCompleted: (data: RegisterUserData) => {
-        // Registro exitoso
-        Alert.alert(
-          "¡Registro exitoso!",
-          `Bienvenido ${data.registerUser.name}. Tu cuenta ha sido creada.`,
-          [
-            {
-              text: "Iniciar sesión",
-              onPress: () => router.back(),
-            },
-          ]
-        );
+      // Limpiar formulario
+      setCompleteName("");
+      setPhone("");
+      setEmail("");
+      setPassword("");
+      setErrors({ name: "", phone: "", email: "", password: "" });
+    },
 
-        // Limpiar formulario
-        setCompleteName("");
-        setPhone("");
-        setEmail("");
-        setPassword("");
-        setErrors({ name: "", phone: "", email: "", password: "" });
-      },
-
-      onError: (error: unknown) => {
-        const e = error as any;
-        console.log(e?.message);
-        console.log(e?.graphQLErrors);
-        console.log(e?.networkError);
-      }
-    }
-  );
+    onError: (error: unknown) => {
+      const e = error as any;
+      console.log(e?.message);
+      console.log(e?.graphQLErrors);
+      console.log(e?.networkError);
+    },
+  });
 
   const toggleSecureEntry = (): void => {
     setSecureTextEntry((prev) => !prev);
@@ -179,7 +177,9 @@ const SignUpForm = () => {
   const renderCaption = (): React.ReactElement => (
     <View style={styles.captionContainer}>
       <Warning2 size={12} color="#8F9BB3" style={styles.captionIcon} />
-      <Text style={styles.captionText}>Debe contener al menos 8 caracteres</Text>
+      <Text style={styles.captionText}>
+        Debe contener al menos 8 caracteres
+      </Text>
     </View>
   );
 
@@ -232,7 +232,7 @@ const SignUpForm = () => {
     if (!validateFields()) {
       Alert.alert(
         "Error de validación",
-        "Por favor, corrige los errores en el formulario"
+        "Por favor, corrige los errores en el formulario",
       );
       return;
     }
@@ -241,7 +241,7 @@ const SignUpForm = () => {
       await registerUser({
         variables: {
           input: {
-            userTypeId: 1, // 1 = USUARIO normal
+            userTypeId: 1,
             name: completeName.trim(),
             email: email.trim().toLowerCase(),
             password: password,
@@ -250,7 +250,6 @@ const SignUpForm = () => {
         },
       });
     } catch (err) {
-      // Los errores se manejan en onError
       console.error("Error capturado:", err);
     }
   };

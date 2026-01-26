@@ -22,7 +22,7 @@ const OnboardingScreenOne = () => {
   const { width: screenWidth } = useWindowDimensions();
 
   const handleNext = () => {
-    router.push("/(auth)/onboarding-two"); // Reemplaza con la ruta correcta de la siguiente pantalla
+    router.push("/(auth)/onboarding-two"); 
   };
 
   return (
@@ -59,10 +59,7 @@ const OnboardingScreenOne = () => {
           <View style={styles.progressWrapper}>
             <View style={styles.progressBackground}>
               <View
-                style={[
-                  styles.progressFill,
-                  { width: `${progress * 100}%` },
-                ]}
+                style={[styles.progressFill, { width: `${progress * 100}%` }]}
               />
             </View>
           </View>

@@ -9,9 +9,18 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
+      "config": {
+        "googleMapsApiKey": "TU_API_KEY"
+      },
       "supportsTablet": true
+    }
     },
     "android": {
+      "config": {
+      "googleMaps": {
+      "apiKey": "IH4V34ALLTH3POW3R4SK3WgurowoB"
+      }
+     },
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -21,6 +30,7 @@
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false
     },
+    
     "web": {
       "output": "static",
       "favicon": "./assets/images/favicon.png"
@@ -46,4 +56,3 @@
       "reactCompiler": true
     }
   }
-}

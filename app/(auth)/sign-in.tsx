@@ -40,7 +40,7 @@ const SignIn = () => {
       await AsyncStorage.setItem("token", data.login.token);
 
       const hasCompletedOnboarding = await AsyncStorage.getItem(
-        "onboardingCompleted"
+        "onboardingCompleted",
       );
 
       if (!hasCompletedOnboarding) {

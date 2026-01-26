@@ -26,7 +26,6 @@ import Img3 from "../../assets/images/Onboarding/onboarding-two/Rectangle 1014.p
 import Img2 from "../../assets/images/Onboarding/onboarding-two/Rectangle 1015.png";
 import Img1 from "../../assets/images/Onboarding/onboarding-two/Rectangle 1016.png";
 
-
 import { ArrowRight2 } from "iconsax-react-nativejs";
 
 // --- CONFIGURACIÓN DE ESTILOS Y ASSETS ---
@@ -36,7 +35,7 @@ const OnboardingTwo = () => {
   const router = useRouter();
   const { height } = useWindowDimensions();
 
-  // 🔹 Animaciones por columna
+  //Animaciones por columna
   const col1Anim = useRef(new Animated.Value(0)).current;
   const col2Anim = useRef(new Animated.Value(0)).current;
   const col3Anim = useRef(new Animated.Value(0)).current;
@@ -46,7 +45,7 @@ const OnboardingTwo = () => {
       animatedValue: Animated.Value,
       offset: number,
       duration = 12000,
-      delay = 0
+      delay = 0,
     ) =>
       Animated.loop(
         Animated.sequence([
@@ -57,7 +56,7 @@ const OnboardingTwo = () => {
             easing: Easing.linear,
             useNativeDriver: true,
           }),
-        ])
+        ]),
       ).start();
 
     createLoop(col1Anim, COL1_OFFSET, 12000, 0);
@@ -76,7 +75,7 @@ const OnboardingTwo = () => {
   return (
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.container}>
-        {/* 🔵 BLOQUE SUPERIOR: Columnas de imágenes animadas */}
+        {/*BLOQUE SUPERIOR: Columnas de imágenes animadas */}
         <View style={styles.imagesWrapper}>
           <View style={styles.imagesGrid}>
             {/* Columna izquierda */}
@@ -134,7 +133,7 @@ const OnboardingTwo = () => {
             </Animated.View>
           </View>
 
-          {/* 🔹 Degradado para que se “pierdan” hacia el azul */}
+          {/*Degradado para que se “pierdan” hacia el azul */}
           <LinearGradient
             colors={["transparent", BG_COLOR]}
             style={[
@@ -146,31 +145,29 @@ const OnboardingTwo = () => {
         </View>
 
         {/* Texto (título + subtítulo) */}
-                <View style={styles.textContainer}>
-                  <Text style={styles.title}>Navegación simplificada</Text>
-                  <Text style={styles.subtitle}>
-                    Ubicación en tiempo real, guarda tus lugares favoritos, reserva al instante
-                  </Text>
-                </View>
-        
-                {/* Footer: progress bar + botón Next */}
-                <View style={styles.footer}>
-                  <View style={styles.progressWrapper}>
-                    <View style={styles.progressBackground}>
-                      <View
-                        style={[
-                          styles.progressFill,
-                          { width: `${progress * 100}%` },
-                        ]}
-                      />
-                    </View>
-                  </View>
-        
-                  <TouchableOpacity style={styles.nextButton} onPress={handleNext}>
-                    <Text style={styles.nextButtonText}>Next</Text>
-                    <ArrowRight2 size={18} color="#FFFFFF" style={{ marginLeft: 6 }} />
-                  </TouchableOpacity>
-                </View>
+        <View style={styles.textContainer}>
+          <Text style={styles.title}>Navegación simplificada</Text>
+          <Text style={styles.subtitle}>
+            Ubicación en tiempo real, guarda tus lugares favoritos, reserva al
+            instante
+          </Text>
+        </View>
+
+        {/* Footer: progress bar + botón Next */}
+        <View style={styles.footer}>
+          <View style={styles.progressWrapper}>
+            <View style={styles.progressBackground}>
+              <View
+                style={[styles.progressFill, { width: `${progress * 100}%` }]}
+              />
+            </View>
+          </View>
+
+          <TouchableOpacity style={styles.nextButton} onPress={handleNext}>
+            <Text style={styles.nextButtonText}>Next</Text>
+            <ArrowRight2 size={18} color="#FFFFFF" style={{ marginLeft: 6 }} />
+          </TouchableOpacity>
+        </View>
       </View>
     </SafeAreaView>
   );
@@ -178,19 +175,12 @@ const OnboardingTwo = () => {
 
 export default OnboardingTwo;
 
-// --- ESTILOS Y CONSTANTES ---
 const OVAL_WIDTH = 90;
 const OVAL_HEIGHT = 150;
 const MARGIN = 16;
 const LOGO_HEIGHT = 80;
-
-// Columna 1 (4 imágenes): 4 * 150px (imágenes) + 4 * 16px (márgenes)
 const COL1_OFFSET = 4 * OVAL_HEIGHT + 4 * MARGIN;
-
-// Columna 2 (4 imágenes + 1 logo): 4 * 150px + 80px (logo) + 5 * 16px (márgenes)
 const COL2_OFFSET = 4 * OVAL_HEIGHT + LOGO_HEIGHT + 5 * MARGIN;
-
-// Columna 3 (2 imágenes): 2 * 150px + 2 * 16px (márgenes)
 const COL3_OFFSET = 2 * OVAL_HEIGHT + 2 * MARGIN;
 
 const styles = StyleSheet.create({
@@ -206,14 +196,14 @@ const styles = StyleSheet.create({
     backgroundColor: BG_COLOR,
   },
 
-  // 🔹 Wrapper de las imágenes (manda en el layout)
+  //Wrapper de las imágenes (manda en el layout)
   imagesWrapper: {
-    flex: 6, // 👉 ~2/3 de la pantalla
+    flex: 6,
     overflow: "hidden",
     position: "relative",
   },
 
-  // 🔹 GRID de 3 columnas
+  //GRID de 3 columnas
   imagesGrid: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -225,7 +215,7 @@ const styles = StyleSheet.create({
     width: OVAL_WIDTH,
   },
 
-  // 🔹 Imagen ovalada
+  // Imagen ovalada
   ovalImage: {
     width: OVAL_WIDTH,
     height: OVAL_HEIGHT,
@@ -233,7 +223,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
 
-  // 🔹 Círculo con logo en la columna central
+  //Círculo con logo en la columna central
   logoCircle: {
     width: 80,
     height: 80,
@@ -249,15 +239,15 @@ const styles = StyleSheet.create({
     elevation: 4,
   },
 
-  // 🔹 Degradado inferior
+  // Degradado inferior
   fadeGradient: {
     position: "absolute",
     bottom: 0,
   },
 
-  // 🔹 Texto
+  // Texto
   textBlock: {
-    flex: 2, 
+    flex: 2,
     justifyContent: "center",
     marginBottom: 16,
   },

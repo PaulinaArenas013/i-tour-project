@@ -13,12 +13,11 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 import { ArrowRight2, CalendarTick } from "iconsax-react-nativejs";
 
-// Ajusta estas rutas a tus assets reales
 import LogoBlanco from "../../assets/images/Biblioteca-General/Logo-Blanco.png";
 import ClimbImage from "../../assets/images/Onboarding/climb.jpg";
 import TentsImage from "../../assets/images/Onboarding/tents.jpg";
 
-// SVGs decorativos (ajusta nombres y rutas reales de tus SVG)
+// SVGs 
 import ArrowCurve from "../../assets/images/Onboarding/Arrow.svg";
 import HeroShape from "../../assets/images/Onboarding/Form.svg";
 import Sunburst from "../../assets/images/Onboarding/Form2.svg";
@@ -31,16 +30,16 @@ const OnboardingScreenThree = () => {
   const router = useRouter();
   const progress = CURRENT_STEP / TOTAL_STEPS;
 
-  // 🔹 Animaciones
-  const floatAnim = useRef(new Animated.Value(0)).current; // tarjetas
-  const rotateAnim = useRef(new Animated.Value(0)).current; // sunburst
+  // Animaciones
+  const floatAnim = useRef(new Animated.Value(0)).current;
+  const rotateAnim = useRef(new Animated.Value(0)).current; 
 
   useEffect(() => {
-    // 1) Flotado suave (sube/baja)
+    //Flotado suave (sube/baja)
     Animated.loop(
       Animated.sequence([
         Animated.timing(floatAnim, {
-          toValue: -8, // cuantos px se mueve hacia arriba
+          toValue: -8,
           duration: 2000,
           easing: Easing.inOut(Easing.ease),
           useNativeDriver: true,
@@ -54,7 +53,7 @@ const OnboardingScreenThree = () => {
       ])
     ).start();
 
-    // 2) Rotación continua 360° cada 2s
+    // Rotación continua 360° cada 2s
     Animated.loop(
       Animated.timing(rotateAnim, {
         toValue: 1,
@@ -98,7 +97,7 @@ const OnboardingScreenThree = () => {
               styles.cardBase,
               styles.cardFront,
               styles.cardTop,
-              { transform: [{ translateY: floatAnim }] }, // 🔹 flotando
+              { transform: [{ translateY: floatAnim }] },
             ]}
           >
             <Image
@@ -123,7 +122,6 @@ const OnboardingScreenThree = () => {
               styles.cardBack,
               styles.cardBottom,
               { transform: [{ translateY: Animated.multiply(floatAnim, -1) }] },
-              // 🔹 misma animación pero invertida para que floten distinto
             ]}
           >
             <Image
@@ -136,13 +134,11 @@ const OnboardingScreenThree = () => {
               <Text style={styles.chipText}>Explora</Text>
             </View>
           </Animated.View>
-
-          {/* Sunburst / figura radial con rotación */}
           <Animated.View
             style={[
               styles.sunburst,
               {
-                transform: [{ rotate: sunburstRotate }], // 🔹 gira 360°
+                transform: [{ rotate: sunburstRotate }],
               },
             ]}
           >

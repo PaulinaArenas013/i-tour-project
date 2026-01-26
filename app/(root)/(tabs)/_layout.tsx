@@ -12,9 +12,7 @@ export default function TabsLayout() {
         name="index"
         options={{
           title: "Inicio",
-          tabBarIcon: ({ color, size }) => (
-            <Home2 size={size} color={color} />
-          ),
+          tabBarIcon: ({ color, size }) => <Home2 size={size} color={color} />,
         }}
       />
 
@@ -32,9 +30,7 @@ export default function TabsLayout() {
         name="favorites"
         options={{
           title: "Favoritos",
-          tabBarIcon: ({ color, size }) => (
-            <Heart size={size} color={color} />
-          ),
+          tabBarIcon: ({ color, size }) => <Heart size={size} color={color} />,
         }}
       />
 

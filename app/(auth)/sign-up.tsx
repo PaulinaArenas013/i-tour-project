@@ -56,17 +56,15 @@ const SignUp = () => {
           />
 
           <Text style={styles.title}>Registro</Text>
-          <Text style={styles.subtitle}>
-            Elija un método de registro
-          </Text>
+          <Text style={styles.subtitle}>Elija un método de registro</Text>
           <View style={styles.buttonsContainer}>
             <Button
               style={styles.button}
               accessoryLeft={SmsIcon}
               appearance="ghost"
               status="basic"
-              onPress={() => { (
-                            router.push('/sign-up-form'))
+              onPress={() => {
+                router.push("/sign-up-form");
               }}
             >
               Continuar con email
@@ -124,7 +122,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: "bold",
   },
-   title: {
+  title: {
     fontSize: 32,
     fontWeight: "bold",
     color: "#FFFFFF",

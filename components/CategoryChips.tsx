@@ -31,17 +31,9 @@ const CategoryChips = ({ onSelectCategory }: Props) => {
             <Tab
               key={title}
               title={() => (
-                <Layout
-                  style={[
-                    styles.chip,
-                    isActive && styles.chipActive,
-                  ]}
-                >
+                <Layout style={[styles.chip, isActive && styles.chipActive]}>
                   <Text
-                    style={[
-                      styles.chipText,
-                      isActive && styles.chipTextActive,
-                    ]}
+                    style={[styles.chipText, isActive && styles.chipTextActive]}
                   >
                     {title}
                   </Text>

@@ -1,5 +1,5 @@
 import * as eva from "@eva-design/eva";
-import { ApplicationProvider, Input, Layout } from "@ui-kitten/components";
+import { Input, Layout, Button, Text } from "@ui-kitten/components";
 import {
   ArrowDown2,
   Location,
@@ -8,12 +8,19 @@ import {
 } from "iconsax-react-nativejs";
 import CategoryChips from "@/components/CategoryChips";
 import PlaceCard from "@/components/PlaceCard";
-import { FlatList } from "react-native";
+import {
+  FlatList,
+  StyleSheet,
+  TouchableOpacity,
+  View,
+  Pressable,
+} from "react-native";
 import { useState } from "react";
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useRouter } from "expo-router";
 
 const Home = () => {
+  const router = useRouter();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("Lugares");
   const popularPlaces = [
@@ -75,98 +82,98 @@ const Home = () => {
     },
   ];
 
-  const SearchIcon = () => <SearchNormal1 size={20} color="#3BB2FD" />;
-  const FilterIcon = () => (
-    <TouchableOpacity onPress={() => console.log("Abrir filtros")}>
-      <Setting4 size={20} color="#3BB2FD" />
-    </TouchableOpacity>
+  const SearchIcon = (props: any) => (
+    <SearchNormal1 size={20} color="#3BB2FD" />
   );
 
+  const FilterIcon = (props: any) => <Setting4 size={20} color="#3BB2FD" />;
+
   return (
-    <ApplicationProvider {...eva} theme={eva.light}>
-      <SafeAreaView style={styles.safeArea}>
-        <Layout style={styles.container}>
-          <View style={styles.headerRow}>
-            <Text style={styles.headerTitle}>
-              Explore{"\n"}
-              <Text style={styles.headerCity}>Marbella</Text>
-            </Text>
+    <SafeAreaView style={styles.safeArea}>
+      <Layout style={styles.container}>
+        <View style={styles.headerRow}>
+          <Text style={styles.headerTitle}>
+            Explore{"\n"}
+            <Text style={styles.headerCity}>Marbella</Text>
+          </Text>
 
-            {/* RIGHT LOCATION SELECT */}
-            <TouchableOpacity style={styles.locationRow}>
-              <Location size={16} color="#3BB2FD" variant="Bold" />
-              <Text style={styles.locationText}>Marbella, ES</Text>
-              <ArrowDown2 size={16} color="#3BB2FD" />
-            </TouchableOpacity>
+          {/* RIGHT LOCATION SELECT */}
+          <TouchableOpacity style={styles.locationRow}>
+            <Location size={16} color="#3BB2FD" variant="Bold" />
+            <Text style={styles.locationText}>Marbella, ES</Text>
+            <ArrowDown2 size={16} color="#3BB2FD" />
+          </TouchableOpacity>
+        </View>
+
+        {/* SEARCH INPUT */}
+        <Pressable
+          style={styles.inputSearch}
+          onPress={() => router.push("/search-place")}
+        >
+          <View style={styles.inputContent}>
+            <View style={styles.leftSection}>
+              <SearchIcon style={styles.icon} />
+              <Text style={styles.inputTextSearch}>¿Qué hacemos hoy?</Text>
+            </View>
+            <FilterIcon style={styles.icon} />
           </View>
+        </Pressable>
 
-          {/* SEARCH INPUT */}
-          <Input
-            placeholder="¿Qué hacemos hoy?"
-            value={query}
-            onChangeText={setQuery}
-            accessoryLeft={SearchIcon}
-            accessoryRight={FilterIcon}
-            style={styles.input}
-            textStyle={styles.inputText}
-          />
+        <CategoryChips onSelectCategory={setCategory} />
 
-          <CategoryChips onSelectCategory={setCategory} />
+        {/* POPULAR */}
+        <View style={styles.sectionHeader}>
+          <Text style={styles.text}>Popular</Text>
 
-          {/* POPULAR */}
-          <View style={styles.sectionHeader}>
-            <Text style={styles.text}>Popular</Text>
+          <TouchableOpacity onPress={() => console.log("Ver todo Popular")}>
+            <Text style={styles.seeAll}>Ver todo</Text>
+          </TouchableOpacity>
+        </View>
 
-            <TouchableOpacity onPress={() => console.log("Ver todo Popular")}>
-              <Text style={styles.seeAll}>Ver todo</Text>
-            </TouchableOpacity>
-          </View>
+        <FlatList
+          horizontal
+          data={popularPlaces}
+          keyExtractor={(item) => item.id.toString()}
+          renderItem={({ item }) => (
+            <PlaceCard
+              image={item.image}
+              title={item.title}
+              rating={item.rating}
+              chips={[]}
+            />
+          )}
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={{ paddingVertical: 10 }}
+        />
 
-          <FlatList
-            horizontal
-            data={popularPlaces}
-            keyExtractor={(item) => item.id.toString()}
-            renderItem={({ item }) => (
-              <PlaceCard
-                image={item.image}
-                title={item.title}
-                rating={item.rating}
-                chips={[]}
-              />
-            )}
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={{ paddingVertical: 10 }}
-          />
+        {/* RECOMENDADOS */}
+        <View style={styles.sectionHeader}>
+          <Text style={styles.text}>Recomendados</Text>
 
-          {/* RECOMENDADOS */}
-          <View style={styles.sectionHeader}>
-            <Text style={styles.text}>Recomendados</Text>
+          <TouchableOpacity
+            onPress={() => console.log("Ver todo Recomendados")}
+          >
+            <Text style={styles.seeAll}>Ver todo</Text>
+          </TouchableOpacity>
+        </View>
 
-            <TouchableOpacity
-              onPress={() => console.log("Ver todo Recomendados")}
-            >
-              <Text style={styles.seeAll}>Ver todo</Text>
-            </TouchableOpacity>
-          </View>
-
-          <FlatList
-            horizontal
-            data={recommendedPlaces}
-            keyExtractor={(item) => item.id.toString()}
-            renderItem={({ item }) => (
-              <PlaceCard
-                image={item.image}
-                title={item.title}
-                rating={item.rating}
-                chips={[]}
-              />
-            )}
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={{ paddingVertical: 10 }}
-          />
-        </Layout>
-      </SafeAreaView>
-    </ApplicationProvider>
+        <FlatList
+          horizontal
+          data={recommendedPlaces}
+          keyExtractor={(item) => item.id.toString()}
+          renderItem={({ item }) => (
+            <PlaceCard
+              image={item.image}
+              title={item.title}
+              rating={item.rating}
+              chips={[]}
+            />
+          )}
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={{ paddingVertical: 10 }}
+        />
+      </Layout>
+    </SafeAreaView>
   );
 };
 
@@ -198,9 +205,28 @@ const styles = StyleSheet.create({
     overflow: "hidden",
     paddingVertical: 14,
   },
-  inputText: {
+  inputSearch: {
+    padding: 12,
+    borderRadius: 100,
+    backgroundColor: "#F3F8FE",
+  },
+  inputContent: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+  leftSection: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+  },
+  inputTextSearch: {
     fontSize: 16,
-    color: "#000",
+    color: "#808080",
+  },
+  icon: {
+    width: 20,
+    height: 20,
   },
   text: {
     fontSize: 20,
